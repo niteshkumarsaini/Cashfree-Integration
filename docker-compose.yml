@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  mysql-container:
+    image: mysql
+    container_name: mysql-container
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cashfree
+      MYSQL_USER: cashfree
+      MYSQL_PASSWORD: cashfree
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - cashfree
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cashfree:
+    build: .
+    image: cashfree
+    container_name: cashfree-backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql-container:
+        condition: service_healthy
+    networks:
+      - cashfree
+
+volumes:
+  mysql-data:
+
+networks:
+  cashfree:
+    driver: bridge

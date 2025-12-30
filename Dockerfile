@@ -1,11 +1,6 @@
-# Build stage
-FROM eclipse-temurin:21-jdk-alpine AS build
-WORKDIR /app
-COPY . .
-RUN chmod +x ./mvnw && ./mvnw clean install -DskipTests
-
-# Run stage
-FROM eclipse-temurin:21-jdk-alpine
-WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
-CMD ["java", "-jar", "app.jar"]
+FROM eclipse-temurin:21
+MAINTAINER Nitesh
+WORKDIR /usr/cashfree
+COPY ./target/Cashfree-0.0.1-SNAPSHOT.jar app.jar
+EXPOSE 8000
+CMD [ "java","-jar","app.jar" ]
