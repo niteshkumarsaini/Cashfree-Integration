@@ -1,4 +1,3 @@
-# 🚀 Project Title & Tagline
 **Cashfree Payment Gateway** 🚀
 _Simple, Secure, and Efficient Payment Processing_
 
